@@ -1,0 +1,51 @@
+{
+  "name": "Plant-it",
+  "package": "xyz.mxue.plantit",
+  "description": "Plant-it 是一款专为植物爱好者打造的开源管理工具。它不会教你怎么养花，但能帮你精准记录每一次浇水、施肥、换盆等操作，通过可视化时间轴让你对每株植物的养护历史了如指掌。",
+  "homepage": "https://github.com/MDeLuise/plant-it",
+  "author": "MDeLuise",
+  "app_features": [],
+  "subdomain": "plantit",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "backend_3096_8080": {
+      "use": false
+    },
+    "frontend_3095_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_msdeluise_plant-it-backend_latest": {
+    "originalImage": "msdeluise/plant-it-backend:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/msdeluise/plant-it-backend:29cdc6344849ef26",
+    "timestamp": "2025-04-26T16:20:31.102Z"
+  },
+  "backend_volume_/upload-dir_action": "emptyDir",
+  "backend_volume_/upload-dir_location": "app_data",
+  "image_mysql_8.0": {
+    "originalImage": "mysql:8.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mysql:5f1d0b66d7541424",
+    "timestamp": "2025-04-26T16:21:17.559Z"
+  },
+  "plant-it-db_volume_/var/lib/mysql_action": "emptyDir",
+  "plant-it-db_volume_/var/lib/mysql_location": "app_data",
+  "image_redis": {
+    "originalImage": "redis",
+    "pushTarget": "lazycat"
+  },
+  "image_msdeluise_plant-it-frontend_latest": {
+    "originalImage": "msdeluise/plant-it-frontend:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/msdeluise/plant-it-frontend:2b91dcc35f39d421",
+    "timestamp": "2025-04-26T16:25:20.434Z"
+  }
+}

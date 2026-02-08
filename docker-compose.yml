@@ -1,0 +1,30 @@
+services:
+  backend:
+    image: msdeluise/plant-it-backend:latest
+    container_name: plant-it-backend
+    env_file: backend.env
+    volumes:
+      - ./upload:/upload-dir
+    ports:
+      - "3096:8080"
+    depends_on:
+      - plant-it-db
+      - cache
+
+  plant-it-db:
+    image: mysql:8.0
+    container_name: plant-it-db
+    env_file: backend.env
+    volumes:
+      - ./db:/var/lib/mysql
+
+  cache:
+    image: redis
+    container_name: plant-it-cache
+
+  frontend:
+    image: msdeluise/plant-it-frontend:latest
+    container_name: plant-it-frontend
+    env_file: frontend.env
+    ports:
+      - "3095:3000"

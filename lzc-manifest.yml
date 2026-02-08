@@ -1,0 +1,52 @@
+lzc-sdk-version: "0.1"
+name: Plant-it
+package: xyz.mxue.plantit
+version: 0.0.1
+description: Plant-it
+  是一款专为植物爱好者打造的开源管理工具。它不会教你怎么养花，但能帮你精准记录每一次浇水、施肥、换盆等操作，通过可视化时间轴让你对每株植物的养护历史了如指掌。
+homepage: https://github.com/MDeLuise/plant-it
+author: MDeLuise
+application:
+  subdomain: plantit
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://frontend.xyz.mxue.plantit.lzcapp:3000/
+  ingress:
+    - protocol: tcp
+      port: 8080
+    - protocol: tcp
+      description: 后端服务    
+services:
+  backend:
+    image: registry.lazycat.cloud/mxuexxmy/msdeluise/plant-it-backend:29cdc6344849ef26
+    environment:
+      - MYSQL_HOST=plant-it-db
+      - MYSQL_USERNAME=root
+      - MYSQL_PSW=plant-it
+      - JWT_SECRET=+9IoM83+XLYQlSWJ+XJayYilia5Azp7iyUv52pNgERo=
+      - API_PORT=8080
+    depends_on:
+      - plant-it-db
+      - cache
+    binds:
+      - /lzcapp/var/upload-dir:/upload-dir
+  plant-it-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/mysql:5f1d0b66d7541424
+    environment:
+      - MYSQL_HOST=plant-it-db
+      - MYSQL_USERNAME=root
+      - MYSQL_PSW=plant-it
+      - JWT_SECRET=+9IoM83+XLYQlSWJ+XJayYilia5Azp7iyUv52pNgERo=
+      - API_PORT=8080
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql
+  cache:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:8cbe88d8403023e7
+  frontend:
+    image: registry.lazycat.cloud/mxuexxmy/msdeluise/plant-it-frontend:2b91dcc35f39d421
+    environment:
+      - API_URL=https://plantit.${LAZYCAT_BOX_DOMAIN}:8080/api
